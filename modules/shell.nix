@@ -9,7 +9,7 @@
     '';
   };
   home.packages = with pkgs; with fishPlugins; [
-    dtach plugin-git puffer z done
+    dtach plugin-git puffer done zoxide
     inputs'.sakanajs.packages.default
   ];
   # fix dtach `ctrl-\` and ssh `enter ~.`
@@ -31,6 +31,7 @@
     interactiveShellInit = ''
       set fish_greeting
       __git.init
+      zoxide init fish --cmd z | source
       fish_vi_key_bindings
       bind -M insert -m default jj backward-char force-repaint
       for mode in (bind --list-modes)
