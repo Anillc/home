@@ -5,7 +5,7 @@ let
     ../modules/nix-netrc
     ../modules/gpg.nix
     ../modules/git.nix
-    ../modules/gh.nix
+    ../modules/gh
     ../modules/shell.nix
     ../modules/nvim
     ../modules/atuin
