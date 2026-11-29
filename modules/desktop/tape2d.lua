@@ -484,15 +484,20 @@ function tape2d_focus_monitor(delta)
       monitors[#monitors + 1] = monitor
     end
   end
-  if #monitors < 2 then return end
+  if #monitors == 0 then return end
 
   local current = hl.get_active_monitor()
-  local index = 1
+  local index = nil
   for i, monitor in ipairs(monitors) do
     if current and monitor.name == current.name then index = i end
   end
 
-  local target = monitors[((index - 1 + (delta or 1)) % #monitors) + 1]
+  local target
+  if index then
+    target = monitors[((index - 1 + (delta or 1)) % #monitors) + 1]
+  else
+    target = (delta or 1) >= 0 and monitors[1] or monitors[#monitors]
+  end
   if not target then return end
 
   local address = monitor_focus[target.name]
@@ -501,6 +506,22 @@ function tape2d_focus_monitor(delta)
     hl.dispatch(hl.dsp.focus({ window = "address:" .. address }))
   else
     hl.dispatch(hl.dsp.focus({ monitor = target.name }))
+  end
+
+  local scale = target.scale or 1
+  local width = target.width / scale
+  local height = target.height / scale
+  if target.transform == 1 or target.transform == 3 then
+    width, height = height, width
+  end
+
+  local pos = hl.get_cursor_pos()
+  if not pos or pos.x < target.x or pos.x >= target.x + width or
+     pos.y < target.y or pos.y >= target.y + height then
+    hl.dispatch(hl.dsp.cursor.move({
+      x = target.x + math.floor(width / 2),
+      y = target.y + math.floor(height / 2),
+    }))
   end
 end
 
