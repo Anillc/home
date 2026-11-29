@@ -75,6 +75,12 @@
           position = "0x0";
           scale = 1;
         }
+        {
+          output = "hypr-rdp";
+          mode = "2560x1440";
+          position = "-9999x0";
+          scale = 1;
+        }
       ];
 
       layer_rule = [

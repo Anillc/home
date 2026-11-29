@@ -539,9 +539,11 @@ hl.on("window.active", function(window)
   if not window then return end
   remember_monitor_focus(window)
 
-  local workspace = hl.get_active_workspace()
-  if workspace and workspace.tiled_layout == "lua:tape2d" then
-    hl.dispatch(hl.dsp.layout("follow"))
-  end
+  hl.timer(function()
+    local workspace = hl.get_active_workspace()
+    if workspace and workspace.tiled_layout == "lua:tape2d" then
+      hl.dispatch(hl.dsp.layout("follow"))
+    end
+  end, { timeout = 100, type = "oneshot" })
 end)
 
