@@ -113,6 +113,13 @@
       })
 
       hl.window_rule({
+        name = "pinentry";
+        match = { class = ".*pinentry.*" };
+        float = true;
+        center = true;
+      })
+
+      hl.window_rule({
         name = "float-dialogs";
         match = { class = "^(xdg-desktop-portal-.*|pavucontrol|blueman-manager|nm-connection-editor)$" };
         float = true;
