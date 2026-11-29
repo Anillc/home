@@ -33,6 +33,7 @@ let
         { wifi_ssid = [ "Anillc's AP" ]; outbound = "s_direct"; }
         { domain_suffix = [ ".kn" ]; outbound = "s_ssh"; }
         { ip_cidr = [ "10.11.0.0/16" "fd11::/16" ]; outbound = "s_ssh"; }
+        { domain_suffix = [ "steamcontent.com" "steamcdn-a.akamaihd.net" ]; outbound = "s_direct"; }
         { rule_set = "s_geoip-cn"; outbound = "s_direct"; }
         { rule_set = "s_geosite-cn"; outbound = "s_direct"; }
         { ip_is_private = true; outbound = "s_direct"; }
@@ -81,6 +82,7 @@ let
         { domain_suffix = [ ".kn" ]; action = "route"; server = "s_kn-dns"; }
         { rule_set = "s_geosite-cn"; action = "route"; server = "s_local"; }
         { domain_suffix = "kagari.org"; action = "route"; server = "s_local"; }
+        { domain_suffix = [ "steamcontent.com" "steamcdn-a.akamaihd.net" ]; action = "route"; server = "s_local"; }
 
         { query_type = [ "A" "AAAA" ]; action = "evaluate"; server = "s_cf"; tag = "r_cf"; }
         { query_type = [ "A" "AAAA" ]; action = "evaluate"; server = "s_cf2"; tag = "r_cf2"; }
