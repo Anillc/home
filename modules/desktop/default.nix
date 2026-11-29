@@ -125,7 +125,7 @@
       end
 
       hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
-      hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
+      hl.bind(mod .. " + D", hl.dsp.exec_cmd("pkill -x fuzzel >/dev/null 2>&1 || fuzzel"))
       hl.bind(mod .. " + Q", hl.dsp.window.close())
       hl.bind(mod .. " + F", hl.dsp.layout("zoom"))
       hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
