@@ -67,15 +67,18 @@
           fi
         fi
 
+        plugged=""
+        for supply in /sys/class/power_supply/*; do
+          [ "$(cat "$supply/type" 2>/dev/null)" = "Mains" ] || continue
+          [ "$(cat "$supply/online" 2>/dev/null)" = "1" ] && plugged=" 󰚥"
+        done
+
         class=""
-        case "$status" in
-          Charging | Full) class=charging ;;
-        esac
         if [ "$capacity" -le 15 ]; then
           class=critical
         elif [ "$capacity" -le 30 ]; then
           class=warning
-        elif [ -z "$class" ] && [ "$mode" = eco ]; then
+        elif [ "$mode" = eco ]; then
           class=eco
         fi
 
@@ -87,7 +90,7 @@
           tooltip="$tooltip\nPower save: off"
         fi
 
-        printf '{"text":"%s %s%%","class":"%s","tooltip":"%s"}\n' "$icon" "$capacity" "$class" "$tooltip"
+        printf '{"text":"%s%s %s%%","class":"%s","tooltip":"%s"}\n' "$icon" "$plugged" "$capacity" "$class" "$tooltip"
       }
 
       case "''${1:-status}" in

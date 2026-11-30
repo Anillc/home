@@ -82,7 +82,7 @@
       "custom/battery" = {
         exec = "${config.home.profileDirectory}/bin/waybar-battery";
         return-type = "json";
-        interval = 30;
+        interval = 2;
         signal = 10;
         on-click = "${config.home.profileDirectory}/bin/waybar-battery toggle";
       };
