@@ -10,7 +10,7 @@
       margin = "6 10 0 10";
       spacing = 6;
 
-      modules-left = [ "custom/focus" "hyprland/workspaces" "custom/special" "hyprland/window" ];
+      modules-left = [ "custom/focus" "hyprland/workspaces" "hyprland/window" ];
       modules-center = [ "clock" ];
       modules-right = [ "backlight" "pulseaudio" "network" "custom/dnd" "custom/battery" "tray" ];
 
@@ -20,14 +20,23 @@
         tooltip = false;
       };
 
-      "custom/special" = {
-        exec = "hyprctl -j monitors 2>/dev/null | ${pkgs.jq}/bin/jq -r --arg out \"$WAYBAR_OUTPUT_NAME\" 'first(.[] | select(.name == $out) | ((.specialWorkspace.name // \"\") != \"\")) // false | if . then \"S\" else \"\" end' 2>/dev/null";
-        signal = 9;
-        tooltip = false;
-      };
-
       "hyprland/workspaces" = {
-        format = "{id}";
+        format = "{icon}";
+        show-special = true;
+        special-visible-only = true;
+        format-icons = {
+          special = "S";
+          "1" = "1";
+          "2" = "2";
+          "3" = "3";
+          "4" = "4";
+          "5" = "5";
+          "6" = "6";
+          "7" = "7";
+          "8" = "8";
+          "9" = "9";
+          "10" = "10";
+        };
         on-click = "activate";
         all-outputs = true;
       };
@@ -129,16 +138,11 @@
         color: @accent;
       }
 
-      #workspaces button,
-      #custom-special {
+      #workspaces button {
         min-width: 0;
         min-height: 0;
         padding: 0 9px;
         margin: 5px 2px;
-        border-radius: 8px;
-      }
-
-      #workspaces button {
         border-radius: 8px;
         border: none;
         outline: none;
@@ -158,13 +162,9 @@
       }
 
       #workspaces button.visible.hosting-monitor,
-      #custom-special {
+      #workspaces button.special {
         color: @crust;
         background: @accent;
-      }
-
-      #custom-special {
-        min-width: 22px;
       }
 
       #workspaces button.urgent {
