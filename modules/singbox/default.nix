@@ -83,6 +83,7 @@ let
         { rule_set = "s_geosite-cn"; action = "route"; server = "s_local"; }
         { domain_suffix = "kagari.org"; action = "route"; server = "s_local"; }
         { domain_suffix = [ "steamcontent.com" "steamcdn-a.akamaihd.net" ]; action = "route"; server = "s_local"; }
+        { domain = [ "sing-portal.ani.llc" ]; action = "route"; server = "s_local"; }
 
         { query_type = [ "A" "AAAA" ]; action = "evaluate"; server = "s_cf"; tag = "r_cf"; }
         { query_type = [ "A" "AAAA" ]; action = "evaluate"; server = "s_cf2"; tag = "r_cf2"; }
