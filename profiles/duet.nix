@@ -15,6 +15,7 @@ let
     ../modules/dsh.nix
     ../modules/ghostty.nix
     ../modules/desktop
+    ../modules/crossgram.nix
     ../modules/vivaldi.nix
     ../modules/fcitx5.nix
     ../modules/multica
