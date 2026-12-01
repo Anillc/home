@@ -30,23 +30,23 @@
         alsa-lib
         libdrm
         libgbm
-        xorg.libX11
-        xorg.libXext
-        xorg.libXrandr
-        xorg.libXcomposite
-        xorg.libXdamage
-        xorg.libXfixes
-        xorg.libXrender
-        xorg.libXi
-        xorg.libXtst
-        xorg.libXcursor
-        xorg.libXinerama
-        xorg.xcbutil
-        xorg.xcbutilimage
-        xorg.xcbutilkeysyms
-        xorg.xcbutilrenderutil
-        xorg.xcbutilwm
-        xorg.xcbutilcursor
+        libx11
+        libxext
+        libxrandr
+        libxcomposite
+        libxdamage
+        libxfixes
+        libxrender
+        libxi
+        libxtst
+        libxcursor
+        libxinerama
+        libxcb-util
+        libxcb-image
+        libxcb-keysyms
+        libxcb-render-util
+        libxcb-wm
+        libxcb-cursor
       ];
 
       runtimeDependencies = buildInputs;

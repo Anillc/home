@@ -164,7 +164,7 @@
       }
 
       #custom-special {
-        margin-left: -8px;
+        min-width: 22px;
       }
 
       #workspaces button.urgent {
