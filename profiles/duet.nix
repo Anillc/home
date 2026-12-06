@@ -19,6 +19,7 @@ let
     ../modules/vivaldi.nix
     ../modules/fcitx5.nix
     ../modules/multica
+    ../modules/dokploy
     ../modules/singbox
   ];
 in {
