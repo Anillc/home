@@ -11,7 +11,7 @@ let
     ../modules/atuin
     ../modules/gpg-agent.nix
     ../modules/ssh.nix
-    ../modules/codex.nix
+    ../modules/omp
     ../modules/dsh.nix
     ../modules/ghostty.nix
     ../modules/desktop

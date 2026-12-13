@@ -10,7 +10,7 @@ let
     ../modules/nvim
     ../modules/atuin
     ../modules/ssh.nix
-    ../modules/codex.nix
+    ../modules/omp
   ];
 in {
   home.username = "nix-on-droid";

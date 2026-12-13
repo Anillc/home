@@ -12,7 +12,7 @@
         pkgs.multica-cli
         pkgs.coreutils
         pkgs.findutils
-        config.programs.codex.package
+        pkgs.omp
       ]}" ];
       ExecStart = "${pkgs.writeScript "multica-daemon" ''
         #!${pkgs.runtimeShell}
