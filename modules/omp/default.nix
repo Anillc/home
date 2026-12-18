@@ -7,7 +7,9 @@
       llm:
         baseUrl: https://llm.ani.llc/v1
         apiKey: "!cat ${config.sops.secrets.omp-llm-key.path}"
-        api: openai-completions
+        api: openai-responses
+        compat:
+          sessionHeader: x-opencode-session
         discovery:
           type: openai-models-list
   '';
