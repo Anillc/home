@@ -17,6 +17,7 @@ in {
     "age1t6wjdm624k6fqcdy8m5ayj3ff6s8dpylqq24q78alwrvrrjq0vesxp8906" # home
     "age1380glkudxufzscly9e5ne68uns9dge39vns4ckanjhrxdfd979kq8wkcdn" # trunc
     "age1r5q7egekf6gdhuskty3p54j5hwpr6elvzdj08d7278mf7j9fdf6sq9n0kq" # turn
+    "age1akz375lf9glvmr0rur4xyh80xjq7utg5apvwy5l33x5x9pcgkp5sr40e05" # pi
   ];
   home.username = "root";
   home.homeDirectory = "/root";
