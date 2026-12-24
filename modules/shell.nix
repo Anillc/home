@@ -38,6 +38,8 @@
         bind -M $mode ctrl-c cancel-commandline
         bind -M $mode ctrl-right forward-word
         bind -M $mode ctrl-left backward-word
+        bind -M $mode shift-right forward-token
+        bind -M $mode shift-left backward-token
       end
     '';
   };
