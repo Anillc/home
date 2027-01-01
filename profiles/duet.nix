@@ -21,6 +21,7 @@ let
     ../modules/multica
     ../modules/dokploy
     ../modules/singbox
+    ../modules/kagi.nix
   ];
 in {
   imports = modules;
